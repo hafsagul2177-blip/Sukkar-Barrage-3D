@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sukkur Barrage | 3D Construction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div>
+        <h1>SUKKUR BARRAGE</h1>
+        <p>INTERACTIVE 3D CONSTRUCTION PROCESS</p>
+    </div>
+    <div class="header-tag">HYDRAULIC STRUCTURES • PAKISTAN</div>
+</header>
+
+<main class="layout">
+
+    <section class="visual-area">
+        <div class="visual-heading">
+            <div>
+                <h2 id="stage-title">Stage 1 — Natural River Site</h2>
+                <p id="stage-description">
+                    The natural river channel and river banks before construction.
+                </p>
+            </div>
+            <span id="stage-counter">01 / 11</span>
+        </div>
+
+        <div id="viewer">
+            <div id="loading">Loading 3D Barrage Model...</div>
+            <div id="labels">
+                <span class="model-label" id="label-river">River Channel</span>
+                <span class="model-label" id="label-pier">Piers</span>
+                <span class="model-label" id="label-gate">Gates</span>
+                <span class="model-label" id="label-crest">Weir Crest</span>
+                <span class="model-label" id="label-basin">Stilling Basin</span>
+                <span class="model-label" id="label-under">Under-sluices</span>
+                <span class="model-label" id="label-guide">Guide Banks</span>
+            </div>
+            <div class="view-hint">Drag to rotate • Scroll to zoom • Right-drag to pan</div>
+        </div>
+
+        <div class="viewer-toolbar">
+            <button id="labels-button" class="light-button">Hide Labels</button>
+            <button id="section-button" class="light-button">Cross-Section View</button>
+            <button id="fullscreen-button" class="light-button">Fullscreen</button>
+            <button id="reset-camera-button" class="light-button">Reset Camera</button>
+        </div>
+
+        <section class="learning-strip">
+            <h3>WHAT IS A BARRAGE?</h3>
+            <p>
+                A barrage is a gated hydraulic structure built across a river.
+                Its gates regulate the upstream water level and control the
+                amount of water passing downstream, often to divert water into canals.
+            </p>
+        </section>
+
+        <section class="comparison">
+            <div>
+                <h3>BARRAGE</h3>
+                <p>Uses adjustable gates to regulate river flow and water level.</p>
+            </div>
+            <div>
+                <h3>DAM</h3>
+                <p>Generally stores a large volume of water behind a barrier.</p>
+            </div>
+            <div>
+                <h3>MAIN FUNCTIONS</h3>
+                <p>Irrigation diversion, water-level regulation, and river-flow management.</p>
+            </div>
+        </section>
+    </section>
+
+    <aside class="control-panel">
+        <div class="panel-title">
+            <h2>CONSTRUCTION CONTROL</h2>
+            <p>Build the barrage stage by stage</p>
+        </div>
+
+        <div class="current-stage">
+            <span>CURRENT CONSTRUCTION STAGE</span>
+            <h2 id="side-stage-title">Natural River Site</h2>
+            <p id="stage-explanation">
+                The natural river channel is studied before construction.
+            </p>
+        </div>
+
+        <div class="progress-area">
+            <div class="progress-text">
+                <span>Construction Progress</span>
+                <strong id="progress-text">1 / 11</strong>
+            </div>
+            <div class="progress-track">
+                <div id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="main-buttons">
+            <button id="next-button" class="primary-button">Next Stage →</button>
+            <button id="previous-button" class="secondary-button">← Previous Stage</button>
+            <div class="playback-buttons">
+                <button id="play-button" class="green-button">▶ Play</button>
+                <button id="pause-button" class="secondary-button">Ⅱ Pause</button>
+                <button id="reset-button" class="secondary-button">↻ Reset</button>
+            </div>
+        </div>
+
+        <div class="stage-list-area">
+            <h3>CONSTRUCTION STAGES</h3>
+            <ol id="stage-list">
+                <li class="active">Natural river site</li>
+                <li>Geological investigation</li>
+                <li>Cofferdam and river diversion</li>
+                <li>Foundation excavation</li>
+                <li>Piers and abutments</li>
+                <li>Weir crest construction</li>
+                <li>Gate installation</li>
+                <li>Stilling basin</li>
+                <li>Under-sluices and fish ladder</li>
+                <li>Guide banks and approach channel</li>
+                <li>Completed barrage</li>
+            </ol>
+        </div>
+
+        <div class="purpose-box">
+            <h3>ENGINEERING PURPOSE</h3>
+            <p id="purpose-text">
+                To understand the river site, its banks, flow direction and
+                the location where the barrage will be constructed.
+            </p>
+        </div>
+
+        <div class="legend">
+            <h3>MODEL COLOUR KEY</h3>
+            <p><i class="swatch concrete"></i> Concrete structure</p>
+            <p><i class="swatch metal"></i> Steel gates</p>
+            <p><i class="swatch earth"></i> River banks / earth</p>
+            <p><i class="swatch water"></i> River water</p>
+        </div>
+    </aside>
+
+</main>
+
+<footer>
+    SUKKUR BARRAGE — 3D EDUCATIONAL VISUALIZATION
+    <span>Conceptual model • Not an as-built engineering drawing</span>
+</footer>
+
+<!-- Three.js library and mouse/touch camera controls -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="main.js"></script>
+<!-- Engineering Calculation Panel -->
+<section id="calculation-panel">
+    <h2>Barrage Engineering Calculations</h2>
+
+    <input id="width" type="number" placeholder="Channel Width">
+    <input id="depth" type="number" placeholder="Water Depth">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div id="result"></div>
+</section>
+</body>
+</html>
